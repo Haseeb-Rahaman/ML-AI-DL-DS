@@ -42,7 +42,7 @@ plt.xlabel('Actual Price (lakhs)')
 plt.ylabel('Predicted Price (lakhs)')
 plt.title('Actual vs Predicted House Prices')
 plt.grid(True, linestyle='--', alpha=0.5)
-plt.show()
+plt.savefig("actual_vs_predicted.png")
 
 
 new_house = pd.DataFrame([[2500, 3, 5, 10.0]], columns=X.columns)
