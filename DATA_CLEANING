@@ -1,0 +1,57 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+# Create a sample DataFrame with numerical data
+data = {
+    'Height': [150, 160, 170, 180, 190, 200, 210, 220, 230, 240],
+    'Weight': [65, 70, 75, 80, 85, 90, 95, 100, 105, 110]
+}
+df = pd.DataFrame(data)
+# Descriptive statistics using pandas methods
+mean_height = df['Height'].mean()
+median_height = df['Height'].median()
+variance_height = df['Height'].var()
+std_dev_height = df['Height'].std()
+
+mean_weight = df['Weight'].mean()
+median_weight = df['Weight'].median()
+variance_weight = df['Weight'].var()
+std_dev_weight = df['Weight'].std()
+# Output the descriptive statistics
+print("Descriptive Statistics for 'Height':")
+print(f"Mean: {mean_height}")
+print(f"Median: {median_height}")
+print(f"Variance: {variance_height}")
+print(f"Standard Deviation: {std_dev_height}")
+print("\n")
+
+print("Descriptive Statistics for 'Weight':")
+print(f"Mean: {mean_weight}")
+print(f"Median: {median_weight}")
+print(f"Variance: {variance_weight}")
+print(f"Standard Deviation: {std_dev_weight}")
+print("\n")
+# Visualization
+# Set up the figure for subplots
+plt.figure(figsize=(12, 6))
+# Plot histograms
+plt.subplot(1, 2, 1)
+sns.histplot(df['Height'], kde=True, color='skyblue', bins=10)
+plt.title('Histogram of Height')
+plt.xlabel('Height')
+plt.ylabel('Frequency')
+plt.subplot(1, 2, 2)
+sns.histplot(df['Weight'], kde=True, color='lightgreen', bins=10)
+plt.title('Histogram of Weight')
+plt.xlabel('Weight')
+plt.ylabel('Frequency')
+
+plt.tight_layout()
+plt.show()
+# Boxplot for visualizing spread and outliers
+plt.figure(figsize=(8, 6))
+sns.boxplot(data=df[['Height', 'Weight']], palette="Set2")
+plt.title('Boxplot of Height and Weight')
+plt.ylabel('Value')
+plt.show()
